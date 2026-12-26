@@ -3,6 +3,6 @@
 <script>
 (async()=>{const f=new URLSearchParams(location.search).get('f');if(!f||!/^media\/[\w.-]+\.mp4$/.test(f)){s.textContent='refusé';return;}
 const buf=await (await fetch(f)).arrayBuffer();
-if(window.opener){window.opener.postMessage({buf,name:f.split('/').pop()},'https://business.facebook.com');window.opener.postMessage({buf,name:f.split('/').pop()},'https://www.tiktok.com');window.opener.postMessage({buf,name:f.split('/').pop()},'https://studio.youtube.com');}
+const T=window.opener||(window.parent!==window?window.parent:null);if(T){T.postMessage({buf,name:f.split('/').pop()},'https://business.facebook.com');T.postMessage({buf,name:f.split('/').pop()},'https://www.tiktok.com');T.postMessage({buf,name:f.split('/').pop()},'https://studio.youtube.com');}
 s.textContent='OK '+buf.byteLength;setTimeout(()=>window.close(),1500);})();
 </script></body></html>
